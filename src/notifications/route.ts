@@ -25,6 +25,9 @@ const RULES: [RegExp, (m: RegExpMatchArray, role: Role) => string | null][] = [
   [/^\/shop\/order\/([\w:-]+)\/?/, (m) => `/shop/order/${m[1]}`],
   [/^\/r\/[\w:-]+\/?/, () => '/visits'],
   [/^\/safe\/?/, () => '/care/safety'],
+  // Care plans (1 Dec 2026): the agreement card is on the customer home.
+  [/^\/plans\/(agreement|my-agreement)\//, () => '/customer'],
+  [/^\/plans\/?$/, () => '/plans'],
   // ElectriKa marketplace (25 Nov 2026)
   [/^\/market\/messages\/(\d+)\/?/, (m) => `/market/messages/${m[1]}`],
   [/^\/market\/messages\/?/, () => '/market/messages'],

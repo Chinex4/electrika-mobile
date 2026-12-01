@@ -23,7 +23,7 @@ import {
 } from '@/components/ui';
 import { useT } from '@/i18n';
 import { day } from '@/lib/format';
-import { call } from '@/lib/pay';
+import { call, openPage } from '@/lib/pay';
 import { useAppSelector, useResource } from '@/store/hooks';
 import { selectUser } from '@/store/selectors';
 import type { Job, Person, Site } from '@/types/api';
@@ -35,7 +35,10 @@ export type CustomerHomeData = {
   on_plan: boolean;
   plan: {
     tier_label: string;
+    status: string;
     status_label: string;
+    signed?: boolean;
+    agreement_url?: string;
     end_date: string | null;
     response_hours: number;
     visits_per_year: number;
@@ -104,7 +107,25 @@ export function CustomerHome() {
         <Icon name={icons.chevron} size={16} color={colors.white} />
       </Pressable>
 
-      {d ? (
+      {d?.plan?.agreement_url ? (
+        <HeroCard>
+          <Text className="text-[13px] font-semibold text-white/85">{d.plan.tier_label}</Text>
+          <Text className="text-[22px] font-bold text-white">{d.plan.signed ? t('home.agreementPay') : t('home.agreementSign')}</Text>
+          <Text className="text-sm leading-5 text-white/85">{d.plan.signed ? t('home.agreementPaySub') : t('home.agreementSignSub')}</Text>
+          <Button
+            title={d.plan.signed ? t('home.agreementOpenPay') : t('home.agreementOpen')}
+            variant="white"
+            size="sm"
+            className="self-start"
+            onPress={async () => {
+              await openPage(d.plan!.agreement_url!);
+              q.refetch();
+            }}
+          />
+        </HeroCard>
+      ) : null}
+
+      {d && !d.plan?.agreement_url ? (
         d.on_plan && d.plan ? (
           <HeroCard>
             <View className="flex-row items-center gap-2">
