@@ -32,7 +32,9 @@ export const loadTheme = createAsyncThunk('settings/loadTheme', async () => {
 export const loadLanguage = createAsyncThunk('settings/load', async () => {
   try {
     const saved = await SecureStore.getItemAsync(KEY);
-    return saved === 'ig' || saved === 'en' ? saved : null;
+    // Igbo was replaced by Pidgin (7 Dec 2026): a phone that saved Igbo gets Pidgin.
+    if (saved === 'ig') return 'pcm';
+    return saved === 'pcm' || saved === 'en' ? saved : null;
   } catch {
     return null;
   }

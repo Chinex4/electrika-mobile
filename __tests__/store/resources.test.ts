@@ -57,9 +57,9 @@ describe('server data in the store', () => {
 
   it('sends the chosen language with every request', async () => {
     const { calls } = mockFetch({ '/plans/': { body: { results: [] } } });
-    const store = freshStore({ settings: { lang: 'ig', loaded: true, theme: 'system' } });
+    const store = freshStore({ settings: { lang: 'pcm', loaded: true, theme: 'system' } });
     await store.dispatch(fetchResource({ path: '/plans/', auth: false }));
-    expect((calls[0].init?.headers as Record<string, string>)['Accept-Language']).toBe('ig');
+    expect((calls[0].init?.headers as Record<string, string>)['Accept-Language']).toBe('pcm');
   });
 
   it('signs the phone out when the server says the token is no good', async () => {

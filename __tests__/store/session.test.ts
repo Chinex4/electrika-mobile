@@ -30,10 +30,10 @@ describe('session', () => {
   });
 
   it('takes the account language at sign-in', async () => {
-    mockFetch({ '/auth/token/': { body: { token: 'abc', user: { ...user, language: 'ig' } } } });
+    mockFetch({ '/auth/token/': { body: { token: 'abc', user: { ...user, language: 'pcm' } } } });
     const store = freshStore();
     await store.dispatch(signIn({ username: 'ada', password: 'pw' }));
-    expect(store.getState().settings.lang).toBe('ig');
+    expect(store.getState().settings.lang).toBe('pcm');
   });
 
   it('sign-up returns the code check, then the code signs in', async () => {
@@ -84,9 +84,9 @@ describe('session', () => {
     await store.dispatch(signIn({ username: 'ada', password: 'pw' }));
     await store.dispatch(updateMe({ first_name: 'Adaeze' }));
     expect(selectUser(store.getState())?.first_name).toBe('Adaeze');
-    await store.dispatch(changeLanguage('ig'));
-    expect(store.getState().settings.lang).toBe('ig');
-    expect(selectUser(store.getState())?.language).toBe('ig');
+    await store.dispatch(changeLanguage('pcm'));
+    expect(store.getState().settings.lang).toBe('pcm');
+    expect(selectUser(store.getState())?.language).toBe('pcm');
     expect(calls.filter((c) => c.path === '/me/').map((c) => c.init?.method)).toEqual(['PATCH', 'PATCH']);
   });
 });

@@ -4,7 +4,7 @@
  */
 
 export type Role = 'CLIENT' | 'TECHNICIAN' | 'DISPATCH_COORDINATOR' | 'ACCOUNT_MANAGER' | 'ACCOUNTS' | 'ADMIN';
-export type Lang = 'en' | 'ig';
+export type Lang = 'en' | 'pcm';
 export type Choice = { key: string; label: string };
 
 export type Person = {

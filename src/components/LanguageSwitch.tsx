@@ -5,10 +5,10 @@ import { useLanguage, type Lang } from '@/i18n';
 
 const CHOICES: { lang: Lang; label: string }[] = [
   { lang: 'en', label: 'English' },
-  { lang: 'ig', label: 'Igbo' },
+  { lang: 'pcm', label: 'Pidgin' },
 ];
 
-/** English | Igbo. Saved on the phone, and on the account when signed in. */
+/** English | Pidgin. Saved on the phone, and on the account when signed in. */
 export function LanguageSwitch() {
   const { lang, setLang } = useLanguage();
   return (

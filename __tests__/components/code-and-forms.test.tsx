@@ -60,7 +60,7 @@ describe('form checks', () => {
       code: 'Type all 6 digits of the code.',
       name: 'Please fill this in.',
     });
-    expect(validate({ name: '' }, { name: [rules.required] }, 'ig').name).toBe('Biko dejupụta nke a.');
+    expect(validate({ name: '' }, { name: [rules.required] }, 'pcm').name).toBe('Abeg fill this one.');
   });
 });
 

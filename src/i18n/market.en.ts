@@ -1,6 +1,6 @@
 /**
  * English for ElectriKa, the vendor marketplace (25 Nov 2026). Merged
- * into `en` in strings.ts; Igbo falls back to these until translated.
+ * into `en` in strings.ts; Pidgin falls back to these until translated.
  */
 export const marketEn = {
   'mk.title': 'ElectriKa Marketplace',

@@ -73,7 +73,7 @@ const WEB_BLOCKED = 'The browser preview can\'t reach electrika.ng. Open the app
 
 const OFFLINE: Record<Lang, string> = {
   en: "We couldn't reach ElectriKa. Check your internet and try again.",
-  ig: 'Anyị enweghị ike ịkpọtụrụ ElectriKa. Lelee ịntanetị gị ma nwaa ọzọ.',
+  pcm: 'We no fit reach ElectriKa. Check your internet and try again.',
 };
 
 export class ApiError extends Error {

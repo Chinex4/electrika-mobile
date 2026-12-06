@@ -12,7 +12,7 @@ import { useColors } from '@/theme';
 import palette from '@/theme/palette';
 
 /**
- * The small lift under a selected pill (English | Igbo, a segmented control).
+ * The small lift under a selected pill (English | Pidgin, a segmented control).
  * A style, not Tailwind's shadow-sm: shadow-sm runs on CSS variables, and a
  * class that adds variables only when selected makes NativeWind "upgrade"
  * the component mid-life. In development that upgrade printed a warning by

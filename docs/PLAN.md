@@ -20,13 +20,12 @@ The mobile app is for **everyone**: customers, engineers and every office role, 
 - **Account Managers:** today (renewals, owing, concerns, follow-ups, late responses), new requests (take, close), client page, partners, quotes, products, power reports (take, move on, updates, evidence pack).
 - **Accounts:** money in today, confirming transfers, invoices and reminders, orders.
 - **Program Manager:** today (KPIs, plan mix, plans ending, scheduler health), everything above, the team's month, and the console (records, people, audit, system) behind its per-phone lock.
-- **English and Igbo** across the app. Igbo comes from the website's catalogue where the words match (`src/i18n/screens.ig.ts`); anything else shows in English until translated.
+- **English and Nigerian Pidgin** across the app (Pidgin replaced Igbo on 7 Dec 2026; a phone or account that had Igbo now gets Pidgin). Every screen is translated (`src/i18n/screens.pcm.ts`, `market.pcm.ts`), matching the website's catalogue where the words are the same.
 - **Checks:** `pnpm check` (typecheck, lint, 62 Jest tests), `pnpm doctor` 20/20, iOS and Android bundles build.
 
 **Still to do**
 - **On a real phone:** `eas init` (push needs its project id), then a development build. Push, background location and Paystack's return to the app can only be proven there.
 - **Maps:** tracking shows ETA, distance and "see on map" (opens Google Maps). An in-app map needs `expo-maps` and a Google Maps key for Android.
-- **Igbo review:** a native speaker should check the newer text, and translate what still shows in English.
 - **Release (Phase 4 below).**
 
 ## Phase 0: backend API (Django repo, `apps/api`)
@@ -78,7 +77,7 @@ The mobile app is for **everyone**: customers, engineers and every office role, 
 
 - Sign-up with code, forgot password, and the profile screens.
 - Shared UI kit, built on `src/components/ui.tsx`: list rows, status pills, empty states, skeleton loading, toasts and haptics.
-- English and Igbo strings. The web's `locale/ig` catalogue is the source of truth.
+- English and Pidgin strings. The web's `locale/pcm` catalogue is the source of truth.
 - Push notifications. This needs an EAS project ID and a development build, because Expo Go has no push support on Android.
 - Deep links (`electrika://`, and https links to electrika.ng) for tracking and report links sent by text.
 

@@ -29,7 +29,7 @@ export function deviceInfo() {
 /** Keep the token, take the account's language, and say who it is. */
 async function accept(res: SignedIn, dispatch: (a: unknown) => unknown) {
   await tokenStore.set(res.token);
-  if (res.user.language === 'en' || res.user.language === 'ig') dispatch(languageFromAccount(res.user.language));
+  if (res.user.language === 'en' || res.user.language === 'pcm') dispatch(languageFromAccount(res.user.language));
   return res.user;
 }
 
@@ -38,7 +38,7 @@ export const restoreSession = createAsyncThunk<User | null, void, Reject>('sessi
   if (!(await tokenStore.get())) return null;
   try {
     const user = await api<User>('/me/');
-    if (user.language === 'en' || user.language === 'ig') dispatch(languageFromAccount(user.language));
+    if (user.language === 'en' || user.language === 'pcm') dispatch(languageFromAccount(user.language));
     return user;
   } catch (e) {
     if (e instanceof ApiError && e.status === 401) await tokenStore.clear();

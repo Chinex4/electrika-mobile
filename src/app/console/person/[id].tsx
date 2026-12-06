@@ -148,7 +148,7 @@ function EditPerson({ open, onClose, person, path }: { open: boolean; onClose: (
       <Field label={t('auth.emailRequired')} placeholder={t('ph.auth.emailRequired')} value={form.email} onChangeText={set('email')} autoCapitalize="none" keyboardType="email-address" error={errors.email} />
       <Field label={t('auth.phone')} placeholder={t('ph.auth.phone')} value={form.phone_number} onChangeText={set('phone_number')} keyboardType="phone-pad" error={errors.phone_number} />
       <SelectField label={t('console.role')} value={form.role} options={ROLES} onChange={set('role')} searchable={false} error={errors.role} />
-      <SelectField label={t('common.language')} value={form.language} options={[{ key: 'en', label: 'English' }, { key: 'ig', label: 'Igbo' }]} onChange={set('language')} searchable={false} />
+      <SelectField label={t('common.language')} value={form.language} options={[{ key: 'en', label: 'English' }, { key: 'pcm', label: 'Pidgin' }]} onChange={set('language')} searchable={false} />
       {pmChange ? <Field label={t('console.yourPassword')} placeholder={t('ph.console.yourPassword')} value={form.confirm_password} onChangeText={set('confirm_password')} secureTextEntry error={errors.confirm_password} /> : null}
       {errors.__all__ ? <Text className="text-sm text-alert-ink">{errors.__all__}</Text> : null}
     </Sheet>

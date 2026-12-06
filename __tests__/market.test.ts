@@ -50,13 +50,13 @@ describe('marketplace', () => {
   });
 });
 
-describe('marketplace in Igbo', () => {
-  it('has Igbo for every marketplace text, with the same {placeholders}', () => {
+describe('marketplace in Pidgin', () => {
+  it('has Pidgin for every marketplace text, with the same {placeholders}', () => {
     const { marketEn } = jest.requireActual('@/i18n/market.en');
-    const { marketIg } = jest.requireActual('@/i18n/market.ig');
+    const { marketPcm } = jest.requireActual('@/i18n/market.pcm');
     const holes = (s: string) => (s.match(/\{\w+\}/g) ?? []).sort().join();
-    const missing = Object.keys(marketEn).filter((k) => !(k in marketIg));
-    const wrong = Object.keys(marketIg).filter((k) => k in marketEn && holes(marketIg[k]) !== holes((marketEn as Record<string, string>)[k]));
+    const missing = Object.keys(marketEn).filter((k) => !(k in marketPcm));
+    const wrong = Object.keys(marketPcm).filter((k) => k in marketEn && holes(marketPcm[k]) !== holes((marketEn as Record<string, string>)[k]));
     expect(missing).toEqual([]);
     expect(wrong).toEqual([]);
   });
