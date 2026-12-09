@@ -23,11 +23,13 @@ export const checkConsole = createAsyncThunk<StateReply, void, { rejectValue: Ap
   }
 });
 
-export const unlockConsole = createAsyncThunk<StateReply, string, { rejectValue: ApiFailure }>(
+// Two-step sign-in (8 Dec 2026): Program Managers who've set it up send the
+// code from their authenticator app (or a recovery code) with the password.
+export const unlockConsole = createAsyncThunk<StateReply, { password: string; code?: string }, { rejectValue: ApiFailure }>(
   'console/unlock',
-  async (password, { rejectWithValue }) => {
+  async ({ password, code }, { rejectWithValue }) => {
     try {
-      return await api<StateReply>('/console/unlock/', { method: 'POST', body: { password } });
+      return await api<StateReply>('/console/unlock/', { method: 'POST', body: code ? { password, code } : { password } });
     } catch (e) {
       return rejectWithValue(toFailure(e));
     }

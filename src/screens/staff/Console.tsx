@@ -42,17 +42,31 @@ function Unlock({ tabbed }: { tabbed?: boolean }) {
   const dispatch = useAppDispatch();
   const lock = useAppSelector(selectConsole);
   const [password, setPassword] = useState('');
+  const [code, setCode] = useState('');
+  const [askCode, setAskCode] = useState(false);
   const [error, setError] = useState('');
+  const [codeError, setCodeError] = useState('');
 
   async function unlock() {
     if (!password) return setError(t('v.required'));
+    if (askCode && !code.trim()) return setCodeError(t('v.required'));
     setError('');
+    setCodeError('');
     try {
-      await dispatch(unlockConsole(password)).unwrap();
+      await dispatch(unlockConsole({ password, code: askCode ? code.trim() : undefined })).unwrap();
       setPassword('');
+      setCode('');
       dispatch(invalidate(['/console/']));
     } catch (e) {
-      setError((e as ApiFailure).message);
+      const failure = e as ApiFailure;
+      // The server asks for the two-step code with an error on "code".
+      if (failure.errors?.code) {
+        setAskCode(true);
+        if (askCode) setCodeError(failure.errors.code[0] ?? failure.message);
+        setCode('');
+      } else {
+        setError(failure.message);
+      }
     }
   }
 
@@ -70,6 +84,14 @@ function Unlock({ tabbed }: { tabbed?: boolean }) {
           setError('');
         }}
         onSubmitEditing={unlock} returnKeyType="go" icon={icons.lock} error={error || undefined} />
+      {askCode ? (
+        <Field label={t('console.code')} placeholder="123456" hint={t('console.codeHint')} keyboardType="number-pad" autoComplete="one-time-code"
+          textContentType="oneTimeCode" value={code} onChangeText={(v) => {
+            setCode(v);
+            setCodeError('');
+          }}
+          onSubmitEditing={unlock} returnKeyType="go" icon={icons.lock} error={codeError || undefined} autoFocus />
+      ) : null}
       <Button title={t('office.unlock')} icon={{ sf: 'lock.open.fill', md: 'lock_open' }} busy={lock.unlocking} onPress={unlock} size="lg" />
     </Screen>
   );

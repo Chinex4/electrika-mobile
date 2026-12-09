@@ -632,6 +632,8 @@ export const screensPcm: Record<string, string> = {
   "console.sub": "Program Manager",
   "console.idle": "E go lock by itself after {n} minutes wey nobody touch am. We dey record wrong passwords.",
   "console.blocked": "Too many wrong passwords. The console don lock for 15 minutes.",
+  "console.code": "Code from your authenticator app",
+  "console.codeHint": "Your phone don lost? Type one of your recovery codes instead.",
   "console.people": "People and security",
   "console.peopleTitle": "People",
   "console.peopleSub": "Staff, roles and access",
